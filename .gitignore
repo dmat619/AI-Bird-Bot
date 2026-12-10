@@ -1,0 +1,23 @@
+# Twitch credentials and viewer data
+bird_credentials.json
+viewer_memory.json
+
+# Temporary and generated files
+*.tmp
+bird_speech.wav
+bluebird_test.wav
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets and generated files
+.env
+.env.*
+!.env.example
+token.json
+tokens.json
+*.log
+*.wav
