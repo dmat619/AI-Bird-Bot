@@ -66,6 +66,139 @@ Generated AI Response
     |
     +--> Speech Queue --> Piper TTS --> OBS Studio
 
+## Installation and Configuration
+
+### Prerequisites
+
+- Windows 10 or 11
+- Python 3.13
+- Git
+- Ollama
+- A Twitch broadcaster account
+- A Twitch bot account
+- Twitch developer application credentials
+- OBS Studio (optional, for live streaming)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/dmat619/AI-Bird-Bot.git
+cd AI-Bird-Bot
+```
+
+### 2. Install Python Dependencies
+
+Creating a virtual environment is recommended.
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+```
+
+These commands are intended for Git Bash on Windows.
+
+### 3. Configure Ollama
+
+Install Ollama from https://ollama.com/
+
+Download the Llama 3.2 model:
+
+```bash
+ollama pull llama3.2
+```
+
+Ensure the Ollama server is running before starting the bot.
+
+The original project uses a custom portable model named
+`llama3.2-portable:latest`. If using a different model,
+update the model name in `bird_bot_twitch.py` to match
+the installed Ollama model.
+
+### 4. Install Piper Voice Models
+
+Download the Ryan and Amy medium-quality voice models
+and their accompanying JSON configuration files.
+
+- Ryan: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ryan/medium
+- Amy: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/amy/medium
+
+The current project expects the following folder structure:
+
+```text
+Project Parent Directory/
+├── AI-Bird-Bot/
+│   ├── bird_bot_twitch.py
+│   └── requirements.txt
+└── PortableAI/
+    └── Piper/
+        └── voices/
+            ├── en_US-ryan-medium.onnx
+            ├── en_US-ryan-medium.onnx.json
+            ├── en_US-amy-medium.onnx
+            └── en_US-amy-medium.onnx.json
+```
+
+Alternatively, update `VOICE_DIR` in the Python source
+to point to the location of the downloaded voices.
+
+### 5. Configure Twitch Authentication
+
+Register an application through the Twitch Developer Console.
+
+Obtain a refreshable user access token for the bot
+account with the following permissions:
+
+- user:read:chat
+- user:write:chat
+
+Create a local file named `bird_credentials.json`
+in the AI-Bird-Bot directory.
+
+```json
+{
+    "client_id": "YOUR_CLIENT_ID",
+    "client_secret": "YOUR_CLIENT_SECRET",
+    "access_token": "YOUR_ACCESS_TOKEN",
+    "refresh_token": "YOUR_REFRESH_TOKEN"
+}
+```
+
+Replace the placeholders with your own credentials.
+
+For authentication instructions, see:
+https://dev.twitch.tv/docs/authentication/
+
+Never publish or commit your authentication credentials.
+
+### 6. Configure Twitch Account Settings
+
+The current implementation contains account-specific
+settings in `bird_bot_twitch.py`.
+
+Before running the bot on another Twitch channel,
+update the following values:
+
+- Broadcaster user ID
+- Bot user ID
+- Bot username
+
+Moving these settings into a separate configuration
+file is planned for a future release.
+
+### 7. Start the Bird Bot
+
+Ensure Ollama is running, then execute:
+
+```bash
+python bird_bot_twitch.py
+```
+
+When the console displays `Listening for chat`,
+send a test message in the configured Twitch channel.
+
+Press Ctrl+C to stop the bot.
+
 ## Security and Privacy
 
 Authentication credentials and private viewer memory are excluded from version control using .gitignore.
